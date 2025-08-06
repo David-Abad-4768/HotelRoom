@@ -1,0 +1,84 @@
+<div
+  class="min-h-screen flex flex-col items-center justify-center bg-gray-100 dark:bg-gray-900"
+>
+  <div class="bg-white dark:bg-gray-800 shadow-lg rounded-lg p-6 w-96">
+    <h2
+      class="text-2xl font-semibold text-green-700 dark:text-blue-400 text-center mb-4"
+    >
+      {{ "register" | translate }}
+    </h2>
+
+    <form [formGroup]="registerForm" (ngSubmit)="onRegister()">
+      <app-input
+        id="fullname"
+        label="fullname"
+        placeholder="fullname_placeholder"
+        type="text"
+        formControlName="fullname"
+      >
+      </app-input>
+
+      <app-input
+        id="phonenumber"
+        label="phonenumber"
+        placeholder="phonenumber_placeholder"
+        type="text"
+        formControlName="phonenumber"
+      >
+      </app-input>
+
+      <app-input
+        id="email"
+        label="email"
+        placeholder="email_placeholder"
+        type="email"
+        formControlName="email"
+      >
+      </app-input>
+
+      <app-input
+        id="age"
+        label="age"
+        placeholder="age_placeholder"
+        type="number"
+        formControlName="age"
+      >
+      </app-input>
+
+      <app-input
+        id="username"
+        label="username"
+        placeholder="username_placeholder"
+        type="text"
+        formControlName="username"
+      >
+      </app-input>
+
+      <app-input
+        id="password"
+        label="password"
+        placeholder="password_placeholder"
+        type="password"
+        formControlName="password"
+      >
+      </app-input>
+
+      <app-button
+        [text]="'register' | translate"
+        type="submit"
+        [disabled]="registerForm.invalid"
+      >
+      </app-button>
+    </form>
+
+    <p class="text-sm text-center text-gray-700 dark:text-gray-300 mt-4">
+      {{ "already_have_account" | translate }}
+      <a
+        href="auth/login"
+        class="text-green-700 dark:text-blue-400 hover:underline"
+      >
+        {{ "login_here" | translate }}
+      </a>
+    </p>
+  </div>
+</div>

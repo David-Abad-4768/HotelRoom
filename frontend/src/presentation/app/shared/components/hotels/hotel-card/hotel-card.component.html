@@ -1,0 +1,57 @@
+<div
+  class="max-w-2xl flex h-[200px] rounded overflow-hidden shadow-lg hover:shadow-xl bg-white dark:bg-gray-800 border-2 border-transparent hover:border-green-700 dark:hover:border-blue-500 transition-all duration-300"
+>
+  <!-- Contenedor fijo para la imagen (200×200) -->
+  <div class="flex-shrink-0 w-[200px] h-[200px] overflow-hidden">
+    <img
+      [src]="hotel.image"
+      [alt]="hotel.name"
+      class="w-full h-full object-cover transition-transform duration-300 hover:scale-125"
+    />
+  </div>
+
+  <!-- Contenido de la tarjeta -->
+  <div class="flex flex-col justify-between p-4 w-full overflow-hidden">
+    <div class="flex-1 min-h-0">
+      <!-- Nombre del hotel limitado a 2 líneas -->
+      <div
+        class="font-bold text-xl mb-1 text-green-700 dark:text-blue-400 line-clamp-2"
+      >
+        {{ hotel.name }}
+      </div>
+
+      <div class="mb-1">
+        <div class="flex items-center">
+          <span class="text-green-700 dark:text-blue-400 font-medium">
+            {{ hotel.stars }}
+          </span>
+          <lucide-angular
+            [img]="StarIcon"
+            class="w-5 h-5 text-green-700 dark:text-blue-400 ml-1"
+          ></lucide-angular>
+        </div>
+
+        <div class="flex items-center text-gray-600 dark:text-gray-400 mt-1">
+          <lucide-angular [img]="LocationIcon" class="w-5 h-5"></lucide-angular>
+          <span class="ml-2 text-sm">{{ hotel.location }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Botones -->
+    <div class="flex gap-2">
+      <button
+        (click)="goToRooms()"
+        class="flex-1 bg-green-700 dark:bg-blue-500 text-white py-1 px-3 rounded hover:bg-green-800 dark:hover:bg-blue-600 transition text-center text-sm"
+      >
+        {{ "rooms" | translate }}
+      </button>
+      <button
+        (click)="openModal()"
+        class="flex-1 bg-green-700 dark:bg-blue-500 text-white py-1 px-3 rounded hover:bg-green-800 dark:hover:bg-blue-600 transition text-center text-sm"
+      >
+        {{ "view" | translate }}
+      </button>
+    </div>
+  </div>
+</div>

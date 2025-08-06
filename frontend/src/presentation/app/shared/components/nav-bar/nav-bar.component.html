@@ -1,0 +1,92 @@
+<nav
+  class="bg-gray-200 w-full fixed top-0 dark:bg-slate-800 border-b border-gray-300 dark:border-gray-700 text-sm text-[#668b2b] dark:text-[#3b82f6] py-4">
+  <div class="container mx-auto flex items-center justify-between px-4">
+    <!-- Logo -->
+    <div class="flex items-center space-x-2">
+      <lucide-angular [img]="Hotel" class="w-6 h-6 text-[#668b2b] dark:text-[#3b82f6]"></lucide-angular>
+      <span class="font-semibold text-lg">{{
+        "hotel_booking" | translate
+        }}</span>
+      <a href="/" class="hover:underline">{{ "home" | translate }}</a>
+    </div>
+
+    <!-- Sección de Login / Menú de Usuario -->
+    <div class="flex items-center space-x-6">
+      <!-- Si NO está logueado -->
+      <ng-container *ngIf="(isLoggedIn$ | async) === false; else userMenuTemplate">
+        <a href="/auth/login" class="hover:underline">{{
+          "login" | translate
+          }}</a>
+      </ng-container>
+
+      <!-- Si está logueado, se muestra el menú de usuario -->
+      <ng-template #userMenuTemplate>
+        <div class="relative inline-block z-9999" (mouseleave)="closeUserMenuIfNotClicked()">
+          <button (click)="toggleUserMenu()" class="flex items-center focus:outline-none">
+            <lucide-angular [img]="User" class="w-6 h-6 text-[#668b2b] dark:text-[#3b82f6]"></lucide-angular>
+          </button>
+          <div *ngIf="isUserMenuOpen()"
+            class="absolute right-0 mt-1 min-w-[160px] bg-white dark:bg-gray-700 rounded-md shadow-lg z-[9999] transition-all duration-200">
+            <a href="/profile"
+              class="block px-4 py-2 text-sm text-[#668b2b] dark:text-[#3b82f6] hover:bg-gray-100 dark:hover:bg-gray-600">
+              {{ "view_profile" | translate }}
+            </a>
+            <a href="/reservations"
+              class="block px-4 py-2 text-sm text-[#668b2b] dark:text-[#3b82f6] hover:bg-gray-100 dark:hover:bg-gray-600">
+              {{ "view_reservations" | translate }}
+            </a>
+            <button (click)="logout()"
+              class="block w-full text-left px-4 py-2 text-sm text-red-600 dark:text-red-400 hover:bg-gray-100 dark:hover:bg-gray-600">
+              {{ "logout" | translate }}
+            </button>
+          </div>
+        </div>
+      </ng-template>
+    </div>
+
+    <!-- Sección de Idioma, Moneda y Modo Oscuro -->
+    <div class="flex items-center space-x-4">
+      <!-- Botón para cambiar el modo oscuro -->
+      <button (click)="setDarkMode()"
+        class="w-8 h-8 flex items-center justify-center rounded-full bg-gray-300 dark:bg-gray-600">
+        <lucide-angular [img]="darkMode() ? Moon : Sun"
+          class="w-5 h-5 text-[#668b2b] dark:text-[#3b82f6]"></lucide-angular>
+      </button>
+
+      <!-- Menú de Idioma -->
+      <div class="relative" (mouseleave)="closeMenuIfNotClicked()">
+        <button class="flex items-center space-x-1 focus:outline-none" (click)="toggleMenu()" aria-haspopup="true">
+          <lucide-angular [img]="Languages" class="w-5 h-5 text-[#668b2b] dark:text-[#3b82f6]"></lucide-angular>
+        </button>
+        <div *ngIf="isMenuOpen()"
+          class="absolute right-0 mt-1 w-32 bg-white dark:bg-gray-700 rounded-md shadow-lg z-[9999] transition-all duration-200">
+          <button
+            class="block w-full px-4 py-2 text-sm text-center text-[#668b2b] dark:text-[#3b82f6] hover:bg-gray-100 dark:hover:bg-gray-600"
+            (click)="translateText('en')">
+            English
+          </button>
+          <button
+            class="block w-full px-4 py-2 text-sm text-center text-[#668b2b] dark:text-[#3b82f6] hover:bg-gray-100 dark:hover:bg-gray-600"
+            (click)="translateText('es')">
+            Español
+          </button>
+        </div>
+      </div>
+
+      <!-- Menú de Moneda -->
+      <div class="relative" (mouseleave)="closeCurrencyMenuIfNotClicked()">
+        <button class="flex items-center space-x-1 focus:outline-none" (click)="toggleCurrencyMenu()"
+          aria-haspopup="true">
+          <lucide-angular [img]="DollarSign" class="w-5 h-5 text-[#668b2b] dark:text-[#3b82f6]"></lucide-angular>
+        </button>
+        <div *ngIf="isCurrencyMenuOpen()"
+          class="absolute right-0 mt-1 w-32 bg-white dark:bg-gray-700 rounded-md shadow-lg z-[9999] transition-all duration-200">
+          <button *ngFor="let option of currencyOptions" (click)="selectCurrency(option)"
+            class="block w-full px-4 py-2 text-sm text-center text-[#668b2b] dark:text-[#3b82f6] hover:bg-gray-100 dark:hover:bg-gray-600">
+            {{ option }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>

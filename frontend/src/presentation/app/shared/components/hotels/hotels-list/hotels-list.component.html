@@ -1,0 +1,129 @@
+<!-- Loading -->
+<div *ngIf="loading" class="text-center my-4">
+  <p>{{ "loading_hotels" | translate }}</p>
+</div>
+
+<!-- Error -->
+<div *ngIf="error" class="text-center my-4 text-red-500">
+  <p>{{ error }}</p>
+</div>
+
+<!-- Modal de hotel (si hay un hotel seleccionado) -->
+<app-modal-hotel
+  *ngIf="selectedHotel"
+  [hotel]="selectedHotel"
+  (close)="closeHotelModal()"
+>
+</app-modal-hotel>
+
+<!-- Sección de filtros -->
+<div *ngIf="!loading" class="p-4 bg-gray-50 dark:bg-gray-800">
+  <div
+    class="mb-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"
+  >
+    <!-- Filtro por nombre -->
+    <div class="flex flex-col">
+      <label class="mb-1 text-gray-700 dark:text-gray-300">
+        {{ "filter_by_name" | translate }}
+      </label>
+      <input
+        type="text"
+        [(ngModel)]="searchName"
+        class="px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-green-700 dark:focus:ring-blue-500 dark:bg-gray-800 dark:text-white dark:border-gray-600 transition"
+        placeholder="{{ 'search_value' | translate }}"
+      />
+    </div>
+
+    <!-- Filtro por ubicación -->
+    <div class="flex flex-col">
+      <label class="mb-1 text-gray-700 dark:text-gray-300">
+        {{ "filter_by_location" | translate }}
+      </label>
+      <input
+        type="text"
+        [(ngModel)]="searchLocation"
+        class="px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-green-700 dark:focus:ring-blue-500 dark:bg-gray-800 dark:text-white dark:border-gray-600 transition"
+        placeholder="{{ 'search_value' | translate }}"
+      />
+    </div>
+
+    <!-- Filtro por estrellas -->
+    <div class="flex flex-col">
+      <label class="mb-1 text-gray-700 dark:text-gray-300">
+        {{ "filter_by_stars" | translate }}
+      </label>
+      <input
+        type="text"
+        [(ngModel)]="searchStars"
+        class="px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-green-700 dark:focus:ring-blue-500 dark:bg-gray-800 dark:text-white dark:border-gray-600 transition"
+        placeholder="{{ 'search_value' | translate }}"
+      />
+    </div>
+
+    <div class="flex flex-col justify-end">
+      <div class="flex w-full justify-between items-center">
+        <button
+          (click)="onSearch()"
+          class="px-4 py-2 border rounded-lg bg-green-700 text-white dark:bg-blue-500 hover:bg-green-800 dark:hover:bg-blue-600 transition"
+        >
+          {{ "find" | translate }}
+        </button>
+
+        <button
+          (click)="clearFilters()"
+          class="px-4 py-2 border rounded-lg bg-green-700 text-white dark:bg-blue-500 hover:bg-green-800 dark:hover:bg-blue-600 transition"
+        >
+          {{ "clean" | translate }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Lista de Hoteles -->
+<div *ngIf="!loading && hotels.length > 0">
+  <div
+    class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"
+  >
+    <app-hotel-card
+      *ngFor="let hotel of hotels"
+      [hotel]="hotel"
+      (viewHotel)="openHotelModal(hotel)"
+    ></app-hotel-card>
+  </div>
+</div>
+
+<!-- Paginación -->
+<div *ngIf="!loading && hotels.length > 0" class="w-full">
+  <div
+    *ngIf="pagination"
+    class="mt-6 pb-20 flex justify-center items-center space-x-2"
+  >
+    <button
+      (click)="goToPage(currentPage - 1)"
+      [disabled]="currentPage === 1"
+      class="px-4 py-2 border rounded-lg bg-green-700 text-white dark:bg-blue-500 disabled:opacity-50"
+    >
+      {{ "previous" | translate }}
+    </button>
+
+    <span
+      class="px-4 py-2 bg-gray-200 dark:bg-gray-700 rounded-lg text-gray-700 dark:text-white"
+    >
+      {{ currentPage }} / {{ pagination.totalPages }}
+    </span>
+
+    <button
+      (click)="goToPage(currentPage + 1)"
+      [disabled]="currentPage === pagination.totalPages"
+      class="px-4 py-2 border rounded-lg bg-green-700 text-white dark:bg-blue-500 disabled:opacity-50"
+    >
+      {{ "next" | translate }}
+    </button>
+  </div>
+</div>
+
+<!-- Sin resultados -->
+<div *ngIf="!loading && hotels.length === 0" class="text-center my-4">
+  <p>{{ "no_hotels_found" | translate }}</p>
+</div>

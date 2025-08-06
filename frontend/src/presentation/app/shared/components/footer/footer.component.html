@@ -1,0 +1,88 @@
+<footer
+  class="fixed bottom-0 left-0 w-full z-50 bg-gray-200 dark:bg-slate-800 py-4 border-t border-gray-300 dark:border-gray-700"
+>
+  <div
+    class="container mx-auto flex flex-col md:flex-row items-center justify-between text-sm text-[#668b2b] dark:text-[#3b82f6] px-4 space-y-6 md:space-y-0"
+  >
+    <!-- Bloque izquierdo -->
+    <div class="flex flex-col md:flex-row items-center space-x-6">
+      <div class="flex items-center space-x-3">
+        <lucide-angular
+          [img]="Hotel"
+          class="w-8 h-8 text-[#668b2b] dark:text-[#3b82f6]"
+        ></lucide-angular>
+        <span>&copy; 2025 Finnisimo, Inc</span>
+      </div>
+      <div class="flex space-x-4">
+        <a
+          href="#"
+          class="hover:underline hover:text-[#4f6e22] dark:hover:text-[#2563eb]"
+        >
+          {{ "privacy" | translate }}
+        </a>
+        <a
+          href="#"
+          class="hover:underline hover:text-[#4f6e22] dark:hover:text-[#2563eb]"
+        >
+          {{ "terms" | translate }}
+        </a>
+      </div>
+    </div>
+
+    <!-- Bloque central (language y money SIEMPRE en fila) -->
+    <div class="flex items-center space-x-8">
+      <div class="flex items-center space-x-2">
+        <lucide-angular
+          [img]="GlobeIcon"
+          class="w-5 h-5 text-[#668b2b] dark:text-[#3b82f6]"
+        ></lucide-angular>
+        <span>{{ "lenguage" | translate }}</span>
+      </div>
+      <div class="flex items-center space-x-2">
+        <lucide-angular
+          [img]="DollarIcon"
+          class="w-5 h-5 text-[#668b2b] dark:text-[#3b82f6]"
+        ></lucide-angular>
+        <span>{{ moneyService.selectedCurrency() }}</span>
+      </div>
+    </div>
+
+    <!-- Bloque derecho -->
+    <div
+      class="flex flex-col md:flex-row items-center space-y-2 md:space-y-0 md:space-x-6"
+    >
+      <div class="flex space-x-4">
+        <a
+          href="#"
+          aria-label="Instagram"
+          class="hover:text-[#4f6e22] dark:hover:text-[#2563eb]"
+        >
+          <lucide-angular
+            [img]="InstagramIcon"
+            class="w-5 h-5 text-[#668b2b] dark:text-[#3b82f6]"
+          ></lucide-angular>
+        </a>
+        <a
+          href="#"
+          aria-label="Facebook"
+          class="hover:text-[#4f6e22] dark:hover:text-[#2563eb]"
+        >
+          <lucide-angular
+            [img]="FacebookIcon"
+            class="w-5 h-5 text-[#668b2b] dark:text-[#3b82f6]"
+          ></lucide-angular>
+        </a>
+        <a
+          href="#"
+          aria-label="Close"
+          class="hover:text-[#4f6e22] dark:hover:text-[#2563eb]"
+        >
+          <lucide-angular
+            [img]="CloseIcon"
+            class="w-5 h-5 text-[#668b2b] dark:text-[#3b82f6]"
+          ></lucide-angular>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>

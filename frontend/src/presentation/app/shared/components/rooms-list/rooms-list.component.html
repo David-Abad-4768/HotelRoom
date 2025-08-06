@@ -1,0 +1,143 @@
+<div class="min-h-screen bg-white dark:bg-gray-900">
+  <!-- Modal de Habitación -->
+  <app-modal-room
+    *ngIf="selectedRoom"
+    [room]="selectedRoom"
+    (close)="closeRoomModal()"
+  >
+  </app-modal-room>
+
+  <!-- Mensajes de Carga y Error -->
+  <div *ngIf="loading" class="text-center my-4">
+    <p>{{ "loading_rooms" | translate }}</p>
+  </div>
+  <div *ngIf="error" class="text-center my-4 text-red-500">
+    <p>{{ error }}</p>
+  </div>
+
+  <!-- Sección de filtros -->
+  <div *ngIf="!loading" class="p-4 bg-gray-50 dark:bg-gray-800 mt-8">
+    <!-- Se agregó mt-8 para mayor margen arriba -->
+    <div
+      class="mb-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4"
+    >
+      <!-- Filtro por Tipo -->
+      <div class="flex flex-col">
+        <label class="mb-1 text-gray-700 dark:text-gray-300">
+          {{ "filter_by_type" | translate }}
+        </label>
+        <input
+          type="text"
+          [(ngModel)]="searchType"
+          class="px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-green-700 dark:focus:ring-blue-500 dark:bg-gray-800 dark:text-white dark:border-gray-600 transition"
+          placeholder="{{ 'search_value' | translate }}"
+        />
+      </div>
+
+      <!-- Filtro por Capacidad -->
+      <div class="flex flex-col">
+        <label class="mb-1 text-gray-700 dark:text-gray-300">
+          {{ "filter_by_capacity" | translate }}
+        </label>
+        <input
+          type="text"
+          [(ngModel)]="searchCapacity"
+          class="px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-green-700 dark:focus:ring-blue-500 dark:bg-gray-800 dark:text-white dark:border-gray-600 transition"
+          placeholder="{{ 'search_value' | translate }}"
+        />
+      </div>
+
+      <!-- Filtro por Precio -->
+      <div class="flex flex-col">
+        <label class="mb-1 text-gray-700 dark:text-gray-300">
+          {{ "filter_by_price" | translate }}
+        </label>
+        <input
+          type="text"
+          [(ngModel)]="searchPrice"
+          class="px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-green-700 dark:focus:ring-blue-500 dark:bg-gray-800 dark:text-white dark:border-gray-600 transition"
+          placeholder="{{ 'search_value' | translate }}"
+        />
+      </div>
+
+      <!-- Filtro por Cantidad -->
+      <div class="flex flex-col">
+        <label class="mb-1 text-gray-700 dark:text-gray-300">
+          {{ "filter_by_quantity" | translate }}
+        </label>
+        <input
+          type="text"
+          [(ngModel)]="searchQuantity"
+          class="px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-green-700 dark:focus:ring-blue-500 dark:bg-gray-800 dark:text-white dark:border-gray-600 transition"
+          placeholder="{{ 'search_value' | translate }}"
+        />
+      </div>
+
+      <!-- Botones "Find" y "Clean" -->
+      <div class="flex flex-col justify-end">
+        <div class="flex w-full justify-between items-center">
+          <button
+            (click)="onSearch()"
+            class="px-4 py-2 border rounded-lg bg-green-700 text-white dark:bg-blue-500 hover:bg-green-800 dark:hover:bg-blue-600 transition"
+          >
+            {{ "find" | translate }}
+          </button>
+          <button
+            (click)="clearFilters()"
+            class="px-4 py-2 border rounded-lg bg-green-700 text-white dark:bg-blue-500 hover:bg-green-800 dark:hover:bg-blue-600 transition"
+          >
+            {{ "clean" | translate }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lista de Habitaciones -->
+  <div *ngIf="!loading && rooms.length > 0" class="p-4 mt-4">
+    <div
+      class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 mt-4"
+    >
+      <app-room-card
+        *ngFor="let room of rooms"
+        [room]="room"
+        (viewRoom)="openRoomModal(room)"
+      >
+      </app-room-card>
+    </div>
+  </div>
+
+  <!-- Paginación -->
+  <div
+    *ngIf="!loading && rooms.length > 0 && pagination"
+    class="mt-6 pb-20 flex justify-center space-x-2 mb-8"
+  >
+    <!-- Se agregó mb-8 para mayor margen inferior -->
+    <button
+      (click)="goToPage(currentPage - 1)"
+      [disabled]="currentPage === 1"
+      class="px-4 py-2 border rounded-lg bg-green-700 text-white dark:bg-blue-500 disabled:opacity-50"
+    >
+      {{ "previous" | translate }}
+    </button>
+
+    <span
+      class="px-4 py-2 bg-gray-200 dark:bg-gray-700 rounded-lg text-gray-700 dark:text-white"
+    >
+      {{ currentPage }} / {{ pagination.totalPages }}
+    </span>
+
+    <button
+      (click)="goToPage(currentPage + 1)"
+      [disabled]="currentPage === pagination.totalPages"
+      class="px-4 py-2 border rounded-lg bg-green-700 text-white dark:bg-blue-500 disabled:opacity-50"
+    >
+      {{ "next" | translate }}
+    </button>
+  </div>
+
+  <!-- Mensaje si no se encuentran habitaciones -->
+  <div *ngIf="!loading && rooms.length === 0" class="text-center mt-4">
+    <p>{{ "no_rooms_found" | translate }}</p>
+  </div>
+</div>
